@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Beat the Clock — AirAware</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #f7f8fa;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1f2937;
+    }
+    #root {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 20px 8px;
+    }
+
+    /* ── Cards ─────────────────────────────────────────── */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+
+    /* ── Buttons ────────────────────────────────────────── */
+    .btn-primary {
+      background: #2d7a46;
+      color: #ffffff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary:hover  { background: #256139; box-shadow: 0 3px 12px #2d7a4630; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled { background: #9ca3af; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .answer-btn {
+      background: #ffffff;
+      color: #374151;
+      border: 2px solid #e5e7eb;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.87rem;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      min-height: 52px;
+      width: 100%;
+      transition: border-color 0.12s, background 0.12s, color 0.12s;
+    }
+    .answer-btn:hover:not(:disabled) { border-color: #2d7a46; background: #f0faf4; }
+    .answer-btn.correct  { background: #dff3e5; border-color: #2d7a46; color: #2d7a46; font-weight: 600; }
+    .answer-btn.wrong    { background: #f8dede; border-color: #b83a32; color: #b83a32; font-weight: 600; }
+    .answer-btn.neutral  { background: #f9fafb; border-color: #e5e7eb; color: #9ca3af; }
+    .answer-btn:disabled { cursor: default; }
+
+    /* ── Metrics ────────────────────────────────────────── */
+    .metric-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px 12px;
+      flex: 1;
+      text-align: center;
+    }
+    .metric-label { font-size: 0.67rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+    .metric-value { font-size: 1.25rem; font-weight: 700; color: #1f2937; line-height: 1; }
+
+    /* ── Rank pills ─────────────────────────────────────── */
+    .rank-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      border: 1px solid #e5e7eb;
+      color: #6b7280;
+      background: #f9fafb;
+      white-space: nowrap;
+    }
+    .rank-pill.active {
+      border-color: #9a6400;
+      background: #fef9e7;
+      color: #9a6400;
+      font-weight: 700;
+    }
+
+    /* ── Animations ─────────────────────────────────────── */
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeSlide 0.22s ease-out; }
+
+    @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.2s ease-out; }
+
+    /* Loading — growing tree */
+    @keyframes trunkGrow {
+      from { transform: scaleY(0); }
+      to   { transform: scaleY(1); }
+    }
+    @keyframes canopyPop {
+      0%   { transform: scale(0); opacity: 0; }
+      60%  { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes leafSway {
+      0%   { transform: scale(1) rotate(-1deg) translateY(0px); }
+      33%  { transform: scale(1.03) rotate(1.5deg) translateY(-2px); }
+      66%  { transform: scale(0.98) rotate(-1.5deg) translateY(1px); }
+      100% { transform: scale(1) rotate(-1deg) translateY(0px); }
+    }
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .tree-trunk {
+      transform-origin: bottom center;
+      animation: trunkGrow 1.6s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    .tree-canopy {
+      transform-origin: center center;
+      animation: canopyPop 1.2s cubic-bezier(0.4,0,0.2,1) both,
+                 leafSway 3.5s ease-in-out infinite;
+    }
+    /* kept for any legacy refs */
+    .ring2 {
+      width: 80px; height: 80px;
+      border: 2px solid #2d7a46;
+      border-radius: 50%;
+      animation: breathe2 1.8s ease-in-out infinite 0.3s;
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const GAME_DURATION = 30;
+
+    const FALLBACK_QUESTIONS = [
+      { q: "What does AQI stand for?", options: ["Air Quality Index", "Atmospheric Quality Indicator", "Air Quantity Index", "Ambient Quality Index"], answer: 0 },
+      { q: "What AQI range is considered 'Good'?", options: ["0–50", "51–100", "101–150", "0–25"], answer: 0 },
+      { q: "What does PM stand for in PM2.5?", options: ["Pressure Measurement", "Particulate Matter", "Pollution Metric", "Particle Mass"], answer: 1 },
+      { q: "Which gas is the primary component of smog?", options: ["CO2", "SO2", "O3 (Ozone)", "CH4"], answer: 2 },
+      { q: "What color represents 'Hazardous' on the US AQI scale?", options: ["Orange", "Red", "Purple", "Maroon"], answer: 3 },
+      { q: "At which AQI level should sensitive groups reduce outdoor activity?", options: ["0–50", "51–100", "101–150", "151–200"], answer: 2 },
+      { q: "What is the WHO annual guideline for PM2.5?", options: ["10 µg/m³", "25 µg/m³", "5 µg/m³", "15 µg/m³"], answer: 2 },
+      { q: "How much smaller is PM2.5 than the width of a human hair?", options: ["3×", "10×", "30×", "100×"], answer: 2 },
+      { q: "Which pollutant is mainly produced by vehicle exhaust?", options: ["O3", "NO2", "SO2", "CO2"], answer: 1 },
+      { q: "What AQI range is 'Unhealthy for Sensitive Groups'?", options: ["51–100", "101–150", "151–200", "201–300"], answer: 1 },
+      { q: "Which indoor activity BEST protects you on a high-AQI day?", options: ["Open windows", "HEPA air purifier", "Use a fan", "Light candles"], answer: 1 },
+      { q: "What does ozone (O3) protect us from in the upper atmosphere?", options: ["Acid rain", "UV radiation", "Greenhouse gases", "Wind erosion"], answer: 1 },
+      { q: "Which group is MOST vulnerable to poor air quality?", options: ["Athletes", "Adults 30–40", "Children and elderly", "Outdoor workers"], answer: 2 },
+      { q: "PM10 particles can penetrate which part of the human body?", options: ["Skin", "Eyes", "Lungs", "Stomach"], answer: 2 },
+      { q: "Which season typically has the worst urban air quality?", options: ["Spring", "Summer", "Winter", "Autumn"], answer: 2 },
+      { q: "What is 'AQI 200' classified as?", options: ["Unhealthy for Sensitive Groups", "Unhealthy", "Very Unhealthy", "Hazardous"], answer: 2 },
+      { q: "NO2 primarily comes from which source?", options: ["Volcanoes", "Combustion engines and power plants", "Ocean evaporation", "Forests"], answer: 1 },
+      { q: "Which pollutant causes acid rain?", options: ["CO", "PM2.5", "SO2", "O3"], answer: 2 },
+      { q: "A 'Good' AQI day means the air is safe for:", options: ["Sensitive groups only", "Nobody — stay indoors", "Everyone including sensitive groups", "Adults only"], answer: 2 },
+      { q: "Which device helps most with indoor PM2.5?", options: ["Humidifier", "HEPA air purifier", "Dehumidifier", "Ceiling fan"], answer: 1 },
+    ];
+
+    const RANKS = [
+      { min: 0,   max: 3,   label: "😵 Smog Rookie",        color: "#6b7280" },
+      { min: 4,   max: 7,   label: "🌫️ Pollution Pupil",    color: "#3b82f6" },
+      { min: 8,   max: 12,  label: "🌱 Air Quality Nerd",    color: "#2d7a46" },
+      { min: 13,  max: 17,  label: "🔬 Pollution Scientist", color: "#9a6400" },
+      { min: 18,  max: 999, label: "🏆 AQI Legend",          color: "#b83a32" },
+    ];
+
+    const LOADING_STEPS = [
+      { icon: "📋", text: "Preparing questions…" },
+      { icon: "🔀", text: "Shuffling your deck…" },
+      { icon: "⏳", text: "Almost ready!" },
+    ];
+
+    const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+    // Shuffle options within each question while keeping the answer index correct.
+    const shuffleOptions = (questions) => questions.map(q => {
+      const indexed = q.options.map((opt, i) => ({ opt, correct: i === q.answer }));
+      const shuffled = shuffle(indexed);
+      return {
+        ...q,
+        options: shuffled.map(x => x.opt),
+        answer:  shuffled.findIndex(x => x.correct),
+      };
+    });
+    const getRank = (score) => RANKS.find(r => score >= r.min && score <= r.max) || RANKS[RANKS.length - 1];
+    const letter  = (i) => String.fromCharCode(65 + i);
+
+    const AUTH_TOKEN = new URLSearchParams(window.location.search).get('token') || '';
+    const SCORES_URL = 'http://127.0.0.1:8001/game/scores';
+
+    async function saveScore(score, rank, correct, total) {
+      if (!AUTH_TOKEN) return;
+      try {
+        await fetch(SCORES_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AUTH_TOKEN}` },
+          body: JSON.stringify({ score, rank: rank.label, correct, total }),
+        });
+      } catch (_) {}
+    }
+
+    async function fetchScores() {
+      if (!AUTH_TOKEN) return null;
+      try {
+        const res = await fetch(SCORES_URL, {
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` },
+        });
+        if (res.ok) return await res.json();
+      } catch (_) {}
+      return null;
+    }
+
+    async function fetchLeaderboard() {
+      try {
+        const res = await fetch('http://127.0.0.1:8001/game/leaderboard?limit=10');
+        if (res.ok) return await res.json();
+      } catch (_) {}
+      return null;
+    }
+
+    // Cache: holds fetched questions and tracks how many games have used them.
+    // Re-fetches from AI every REFRESH_EVERY games to maintain variety.
+    const REFRESH_EVERY = 3;
+    const _cache = { questions: null, gamesPlayed: 0, promise: null };
+
+    async function _fetchFromAPI() {
+      const res = await fetch('/api/game/questions', { signal: AbortSignal.timeout(20000) });
+      if (!res.ok) throw new Error();
+      const { questions } = await res.json();
+      if (Array.isArray(questions) && questions.length >= 10) return questions;
+      throw new Error();
+    }
+
+    // Pre-fetch on page load so the first game starts instantly.
+    _cache.promise = _fetchFromAPI()
+      .then(qs => { _cache.questions = qs; })
+      .catch(() => { _cache.questions = FALLBACK_QUESTIONS; });
+
+    async function fetchQuestions() {
+      // Wait for the initial pre-fetch only (cache is empty on first load).
+      if (!_cache.questions && _cache.promise) await _cache.promise;
+
+      // Every REFRESH_EVERY games, silently fetch fresh questions for next game.
+      if (_cache.gamesPlayed > 0 && _cache.gamesPlayed % REFRESH_EVERY === 0) {
+        _fetchFromAPI()
+          .then(qs => { _cache.questions = qs; })
+          .catch(() => {});
+      }
+
+      _cache.gamesPlayed++;
+      return shuffleOptions(shuffle(_cache.questions || FALLBACK_QUESTIONS));
+    }
+
+    /* ════════════════════════════════════════════════════
+       APP
+    ════════════════════════════════════════════════════ */
+    function App() {
+      const [screen,    setScreen]    = useState('idle');
+      const [questions, setQuestions] = useState([]);
+      const [index,     setIndex]     = useState(0);
+      const [score,     setScore]     = useState(0);
+      const [streak,    setStreak]    = useState(0);
+      const [answered,  setAnswered]  = useState(0);
+      const [timeLeft,  setTimeLeft]  = useState(GAME_DURATION);
+      const [selected,  setSelected]  = useState(null);
+      const [scoreData,    setScoreData]    = useState(null);
+      const [leaderboard,  setLeaderboard]  = useState(null);
+
+      const timerRef   = useRef(null);
+      const scoreRef   = useRef(0);
+      const streakRef  = useRef(0);
+      const answeredRef = useRef(0);
+
+      useEffect(() => {
+        if (screen !== 'playing') { clearInterval(timerRef.current); return; }
+        timerRef.current = setInterval(() => {
+          setTimeLeft(prev => {
+            if (prev <= 1) { clearInterval(timerRef.current); setScreen('finished'); return 0; }
+            return prev - 1;
+          });
+        }, 1000);
+        return () => clearInterval(timerRef.current);
+      }, [screen]);
+
+      // When game finishes: save score then fetch updated leaderboard stats.
+      useEffect(() => {
+        if (screen !== 'finished') return;
+        const rank = getRank(scoreRef.current);
+        saveScore(scoreRef.current, rank, answeredRef.current, questions.length)
+          .then(() => Promise.all([fetchScores(), fetchLeaderboard()]))
+          .then(([scores, lb]) => {
+            if (scores) setScoreData(scores);
+            if (lb)     setLeaderboard(lb);
+          });
+      }, [screen]);
+
+      const startGame = async () => {
+        // Show loading screen only on first load when cache isn't ready yet.
+        // Replays go straight to playing since questions are already cached.
+        const isReplay = _cache.gamesPlayed > 0;
+        if (!isReplay && !_cache.questions) setScreen('loading');
+        const qs = await fetchQuestions();
+        scoreRef.current = streakRef.current = answeredRef.current = 0;
+        setQuestions(qs);
+        setIndex(0); setScore(0); setStreak(0);
+        setAnswered(0); setTimeLeft(GAME_DURATION); setSelected(null);
+        setScreen('playing');
+      };
+
+      const handleAnswer = (i) => {
+        if (selected !== null || screen !== 'playing') return;
+        setSelected(i);
+        const correct   = i === questions[index].answer;
+        const newStreak = correct ? streakRef.current + 1 : 0;
+        const mult      = newStreak >= 5 ? 3 : newStreak >= 3 ? 2 : 1;
+        const newScore  = scoreRef.current + (correct ? mult : 0);
+        streakRef.current = newStreak;
+        scoreRef.current  = newScore;
+        answeredRef.current += 1;
+        setStreak(newStreak); setScore(newScore); setAnswered(answeredRef.current);
+        setTimeout(() => {
+          const next = index + 1;
+          if (next >= questions.length) setScreen('finished');
+          else { setIndex(next); setSelected(null); }
+        }, 1300);
+      };
+
+      if (screen === 'idle')     return <IdleScreen    onStart={startGame} />;
+      if (screen === 'loading')  return <LoadingScreen />;
+      if (screen === 'playing' && questions.length > 0)
+        return <PlayingScreen q={questions[index]} index={index} total={questions.length}
+                              score={score} streak={streak} timeLeft={timeLeft}
+                              selected={selected} onAnswer={handleAnswer} />;
+      if (screen === 'finished') return <FinishedScreen score={score} answered={answered} scoreData={scoreData} leaderboard={leaderboard} onPlayAgain={startGame} />;
+      return null;
+    }
+
+    /* ════════════════════════════════════════════════════
+       IDLE SCREEN
+    ════════════════════════════════════════════════════ */
+    function IdleScreen({ onStart }) {
+      return (
+        <div className="fade-in">
+          {/* Header */}
+          <div style={{ textAlign: 'center', marginBottom: 20 }}>
+            <div style={{ fontSize: '2.4rem', marginBottom: 6 }}>🎮</div>
+            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1f2937', marginBottom: 4 }}>
+              Beat the Clock
+            </h1>
+            <p style={{ color: '#6b7280', fontSize: '0.88rem' }}>
+              AQI Speed Round · 30 seconds · AI-generated questions
+            </p>
+          </div>
+
+          {/* Rules card */}
+          <div className="card" style={{ marginBottom: 16 }}>
+            <p style={{ fontSize: '0.7rem', fontWeight: 700, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 12 }}>
+              How to Play
+            </p>
+            {[
+              ['⏱', '30-second countdown — answer as many as you can'],
+              ['🎯', '4 choices per question, tap the correct one instantly'],
+              ['🔥', '3 correct in a row → 2× bonus  ·  5 in a row → 3× bonus'],
+              ['🤖', 'Fresh AI questions every round — no two games are the same'],
+            ].map(([icon, rule]) => (
+              <div key={rule} style={{ display: 'flex', gap: 10, marginBottom: 9, alignItems: 'flex-start' }}>
+                <span style={{ fontSize: '0.9rem', flexShrink: 0, marginTop: 1 }}>{icon}</span>
+                <span style={{ color: '#374151', fontSize: '0.84rem', lineHeight: 1.45 }}>{rule}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Rank ladder preview */}
+          <div style={{ marginBottom: 18 }}>
+            <p style={{ fontSize: '0.7rem', fontWeight: 700, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>
+              Ranks
+            </p>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {RANKS.map(r => (
+                <span key={r.label} style={{
+                  background: '#f9fafb', border: `1px solid ${r.color}40`,
+                  borderRadius: 999, padding: '4px 11px', fontSize: '0.71rem', color: r.color,
+                }}>
+                  {r.label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <button className="btn-primary" onClick={onStart}>▶  Start Game</button>
+        </div>
+      );
+    }
+
+    /* ════════════════════════════════════════════════════
+       LOADING SCREEN
+    ════════════════════════════════════════════════════ */
+    function LoadingScreen() {
+      const [step, setStep] = useState(0);
+
+      useEffect(() => {
+        const t1 = setTimeout(() => setStep(1), 400);
+        const t2 = setTimeout(() => setStep(2), 800);
+        return () => { clearTimeout(t1); clearTimeout(t2); };
+      }, []);
+
+      return (
+        <div className="fade-in" style={{ textAlign: 'center', paddingTop: 40 }}>
+          {/* Growing tree — only appears on the last loading step */}
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', height: 100, margin: '0 auto 28px', opacity: step >= 2 ? 1 : 0, transition: 'opacity 0.2s' }}>
+            {step >= 2 && (
+              <svg key={step} width="80" height="100" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect className="tree-trunk" x="34" y="62" width="12" height="36" rx="4" fill="#7c5c3a" />
+                <ellipse className="tree-canopy" cx="40" cy="62" rx="28" ry="18" fill="#2d7a46" style={{ animationDelay: '0.8s, 2.0s' }} />
+                <ellipse className="tree-canopy" cx="40" cy="46" rx="22" ry="16" fill="#38a163" style={{ animationDelay: '1.1s, 2.3s' }} />
+                <ellipse className="tree-canopy" cx="40" cy="30" rx="15" ry="13" fill="#4ade80" style={{ animationDelay: '1.4s, 2.6s' }} />
+                <ellipse className="tree-canopy" cx="40" cy="17" rx="8" ry="8" fill="#86efac" style={{ animationDelay: '1.7s, 2.9s' }} />
+              </svg>
+            )}
+          </div>
+
+          <p style={{ fontSize: '1rem', fontWeight: 700, color: '#1f2937', marginBottom: 6 }}>
+            Generating your questions
+          </p>
+          <p style={{ fontSize: '0.82rem', color: '#9ca3af', marginBottom: 28 }}>
+            Powered by Azure OpenAI
+          </p>
+
+          {/* Step indicators */}
+          <div style={{ display: 'inline-flex', flexDirection: 'column', gap: 10, textAlign: 'left' }}>
+            {LOADING_STEPS.map((s, i) => {
+              const done    = i < step;
+              const active  = i === step;
+              const pending = i > step;
+              return (
+                <div key={i} style={{
+                  display: 'flex', alignItems: 'center', gap: 10,
+                  opacity: pending ? 0.35 : 1,
+                  animation: active ? 'stepIn 0.3s ease-out' : 'none',
+                }}>
+                  <span style={{
+                    width: 26, height: 26, borderRadius: '50%', flexShrink: 0,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontSize: '0.75rem',
+                    background: done ? '#dff3e5' : active ? '#f0faf4' : '#f3f4f6',
+                    border: `1.5px solid ${done ? '#2d7a46' : active ? '#2d7a46' : '#e5e7eb'}`,
+                    color: done ? '#2d7a46' : '#6b7280',
+                  }}>
+                    {done ? '✓' : s.icon}
+                  </span>
+                  <span style={{ fontSize: '0.86rem', color: done ? '#2d7a46' : active ? '#1f2937' : '#9ca3af', fontWeight: active || done ? 600 : 400 }}>
+                    {s.text}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    /* ════════════════════════════════════════════════════
+       PLAYING SCREEN
+    ════════════════════════════════════════════════════ */
+    function PlayingScreen({ q, index, total, score, streak, timeLeft, selected, onAnswer }) {
+      const pct        = (timeLeft / GAME_DURATION) * 100;
+      const timerColor = timeLeft < 10 ? '#b83a32' : timeLeft < 20 ? '#9a6400' : '#2d7a46';
+      const mult       = streak >= 5 ? 3 : streak >= 3 ? 2 : 1;
+      const isCorrect  = selected !== null && selected === q.answer;
+
+      return (
+        <div className="fade-in">
+          {/* Timer bar */}
+          <div style={{ height: 6, background: '#e5e7eb', borderRadius: 3, marginBottom: 14, overflow: 'hidden' }}>
+            <div style={{
+              height: '100%', width: `${pct}%`,
+              background: timerColor,
+              borderRadius: 3,
+              transition: 'width 0.95s linear, background 0.4s',
+            }} />
+          </div>
+
+          {/* Metrics */}
+          <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
+            <div className="metric-card">
+              <div className="metric-label">Time</div>
+              <div className="metric-value" style={{ color: timerColor }}>{timeLeft}s</div>
+            </div>
+            <div className="metric-card">
+              <div className="metric-label">Score</div>
+              <div className="metric-value" style={{ color: '#2d7a46' }}>{score}</div>
+            </div>
+            <div className="metric-card">
+              <div className="metric-label">{mult > 1 ? `${mult}× Streak` : 'Streak'}</div>
+              <div className="metric-value" style={{ color: streak > 0 ? '#9a6400' : '#9ca3af' }}>
+                {streak > 0 ? `🔥 ${streak}` : '—'}
+              </div>
+            </div>
+          </div>
+
+          {/* Question card */}
+          <div className="card" style={{ marginBottom: 12 }}>
+            <div style={{ fontSize: '0.67rem', color: '#9ca3af', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              Question {index + 1} / {total}
+            </div>
+            <p style={{ fontSize: '0.95rem', fontWeight: 600, lineHeight: 1.5, color: '#1f2937' }}>
+              {q.q}
+            </p>
+          </div>
+
+          {/* Answer grid */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 10 }}>
+            {q.options.map((opt, i) => {
+              let cls = 'answer-btn';
+              if (selected !== null) {
+                if (i === q.answer)        cls += ' correct';
+                else if (i === selected)   cls += ' wrong';
+                else                       cls += ' neutral';
+              }
+              return (
+                <button key={i} className={cls} disabled={selected !== null} onClick={() => onAnswer(i)}>
+                  <span style={{ color: '#d1d5db', fontWeight: 700, fontSize: '0.76rem', marginRight: 5 }}>
+                    {letter(i)}.
+                  </span>
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Feedback */}
+          {selected !== null && (
+            <div className="pop" style={{
+              padding: '9px 14px', borderRadius: 10, textAlign: 'center',
+              fontSize: '0.87rem', fontWeight: 600,
+              background: isCorrect ? '#dff3e5' : '#f8dede',
+              color:      isCorrect ? '#2d7a46' : '#b83a32',
+              border:     `1px solid ${isCorrect ? '#a7d7b8' : '#e9a8a5'}`,
+            }}>
+              {isCorrect
+                ? `✅ Correct!${mult > 1 ? `  +${mult} pts (${mult}× streak)` : '  +1 pt'}`
+                : `❌ Wrong — ${q.options[q.answer]}`}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    /* ════════════════════════════════════════════════════
+       FINISHED SCREEN
+    ════════════════════════════════════════════════════ */
+    function FinishedScreen({ score, answered, scoreData, leaderboard, onPlayAgain }) {
+      const rank  = getRank(score);
+      const emoji = rank.label.match(/^\S+/)[0];
+      const name  = rank.label.replace(/^\S+\s*/, '');
+
+      return (
+        <div className="fade-in" style={{ textAlign: 'center', paddingTop: 8 }}>
+          <div style={{ fontSize: '3.2rem', marginBottom: 4 }}>{emoji}</div>
+          <div style={{ fontSize: '1.1rem', fontWeight: 700, color: rank.color, marginBottom: 6 }}>{name}</div>
+          <div style={{ fontSize: '2.6rem', fontWeight: 800, color: '#1f2937', lineHeight: 1 }}>{score}</div>
+          <div style={{ color: '#9ca3af', fontSize: '0.8rem', marginTop: 4, marginBottom: 22 }}>
+            points · {answered} question{answered !== 1 ? 's' : ''} answered
+          </div>
+
+          {/* Score bar */}
+          <div className="card" style={{ marginBottom: 18, padding: '14px 18px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: '#9ca3af', marginBottom: 6 }}>
+              <span>0 pts</span><span>18+ pts</span>
+            </div>
+            <div style={{ height: 8, background: '#e5e7eb', borderRadius: 4, overflow: 'hidden' }}>
+              <div style={{
+                height: '100%',
+                width: `${Math.min(100, (score / 18) * 100)}%`,
+                background: rank.color,
+                borderRadius: 4,
+                transition: 'width 1s ease-out',
+              }} />
+            </div>
+          </div>
+
+          {/* Rank ladder */}
+          <div style={{ marginBottom: 20 }}>
+            <p style={{ fontSize: '0.7rem', fontWeight: 700, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>
+              Rank Ladder
+            </p>
+            <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
+              {RANKS.map(r => (
+                <div key={r.label} className={`rank-pill${r.label === rank.label ? ' active' : ''}`}>
+                  {r.label}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Next rank hint */}
+          {score < 18 && (() => {
+            const next = RANKS.find(r => r.min > score);
+            if (!next) return null;
+            const gap = next.min - score;
+            return (
+              <p style={{ color: '#9ca3af', fontSize: '0.8rem', marginBottom: 18 }}>
+                {gap} more point{gap !== 1 ? 's' : ''} to reach{' '}
+                <span style={{ color: next.color, fontWeight: 600 }}>{next.label}</span>
+              </p>
+            );
+          })()}
+
+          {/* Personal best / last score from CosmosDB */}
+          {scoreData && (
+            <div className="card" style={{ marginBottom: 18, padding: '12px 18px', display: 'flex', justifyContent: 'space-around' }}>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ fontSize: '0.68rem', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Personal Best</div>
+                <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#10b981' }}>{scoreData.best_score}</div>
+              </div>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ fontSize: '0.68rem', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Games Played</div>
+                <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#6366f1' }}>{scoreData.total_games}</div>
+              </div>
+            </div>
+          )}
+
+          {/* Global leaderboard */}
+          {leaderboard && leaderboard.leaderboard.length > 0 && (
+            <div className="card" style={{ marginBottom: 18, padding: '14px 18px', textAlign: 'left' }}>
+              <p style={{ fontSize: '0.7rem', fontWeight: 700, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10, textAlign: 'center' }}>
+                🏆 Global Leaderboard
+              </p>
+              {leaderboard.leaderboard.map((entry) => {
+                const isMe = scoreData && entry.best_score === scoreData.best_score;
+                const medals = ['🥇','🥈','🥉'];
+                return (
+                  <div key={entry.rank} style={{
+                    display: 'flex', alignItems: 'center', gap: 10,
+                    padding: '6px 0',
+                    borderBottom: entry.rank < leaderboard.leaderboard.length ? '1px solid #f3f4f6' : 'none',
+                    background: isMe ? '#f0faf4' : 'transparent',
+                    borderRadius: isMe ? 8 : 0,
+                    paddingLeft: isMe ? 6 : 0,
+                  }}>
+                    <span style={{ width: 22, textAlign: 'center', fontSize: '0.9rem' }}>
+                      {medals[entry.rank - 1] || entry.rank}
+                    </span>
+                    <span style={{ flex: 1, fontSize: '0.83rem', fontWeight: isMe ? 700 : 400, color: isMe ? '#2d7a46' : '#374151' }}>
+                      {entry.display_name}{isMe ? ' (you)' : ''}
+                    </span>
+                    <span style={{ fontSize: '0.83rem', fontWeight: 700, color: '#1f2937' }}>{entry.best_score} pts</span>
+                    <span style={{ fontSize: '0.72rem', color: '#9ca3af' }}>{entry.best_rank.split(' ').slice(1).join(' ')}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <button className="btn-primary" onClick={onPlayAgain}>  Play Again</button>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1768 @@
+[
+  {
+    "id": 154,
+    "name": "London Marylebone Road",
+    "locality": "London",
+    "timezone": "Europe/London",
+    "country": {
+      "id": 79,
+      "code": "GB",
+      "name": "United Kingdom"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 169,
+      "name": "DEFRA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 1304850,
+        "name": "co µg/m³",
+        "parameter": {
+          "id": 4,
+          "name": "co",
+          "units": "µg/m³",
+          "displayName": "CO mass"
+        }
+      },
+      {
+        "id": 241,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 243,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      },
+      {
+        "id": 245,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      },
+      {
+        "id": 246,
+        "name": "pm25 µg/m³",
+        "parameter": {
+          "id": 2,
+          "name": "pm25",
+          "units": "µg/m³",
+          "displayName": "PM2.5"
+        }
+      },
+      {
+        "id": 4957,
+        "name": "so2 µg/m³",
+        "parameter": {
+          "id": 6,
+          "name": "so2",
+          "units": "µg/m³",
+          "displayName": "SO₂ mass"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 51.52253,
+      "longitude": -0.154611
+    },
+    "licenses": [
+      {
+        "id": 34,
+        "name": "UK OGL \"Open Government License\"",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-01-30",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      -0.154611,
+      51.52253,
+      -0.154611,
+      51.52253
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-01-30T01:00:00Z",
+      "local": "2016-01-30T01:00:00Z"
+    },
+    "datetimeLast": {
+      "utc": "2026-03-12T20:00:00Z",
+      "local": "2026-03-12T20:00:00Z"
+    }
+  },
+  {
+    "id": 159,
+    "name": "London Westminster",
+    "locality": "London",
+    "timezone": "Europe/London",
+    "country": {
+      "id": 79,
+      "code": "GB",
+      "name": "United Kingdom"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 169,
+      "name": "DEFRA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 258,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 3327179,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      },
+      {
+        "id": 28890,
+        "name": "pm25 µg/m³",
+        "parameter": {
+          "id": 2,
+          "name": "pm25",
+          "units": "µg/m³",
+          "displayName": "PM2.5"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 51.49467,
+      "longitude": -0.131931
+    },
+    "licenses": [
+      {
+        "id": 34,
+        "name": "UK OGL \"Open Government License\"",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-01-30",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      -0.131931,
+      51.49467,
+      -0.131931,
+      51.49467
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-01-30T02:00:00Z",
+      "local": "2016-01-30T02:00:00Z"
+    },
+    "datetimeLast": {
+      "utc": "2026-03-12T20:00:00Z",
+      "local": "2026-03-12T20:00:00Z"
+    }
+  },
+  {
+    "id": 158,
+    "name": "London Teddington Bushy Park - UKA00572",
+    "locality": "London",
+    "timezone": "Europe/London",
+    "country": {
+      "id": 79,
+      "code": "GB",
+      "name": "United Kingdom"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 70,
+      "name": "EEA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 28891,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      },
+      {
+        "id": 257,
+        "name": "pm25 µg/m³",
+        "parameter": {
+          "id": 2,
+          "name": "pm25",
+          "units": "µg/m³",
+          "displayName": "PM2.5"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 51.425285999344624,
+      "longitude": -0.3456059996846904
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      -0.3456059996846904,
+      51.425285999344624,
+      -0.3456059996846904,
+      51.425285999344624
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-01-30T01:00:00Z",
+      "local": "2016-01-30T01:00:00Z"
+    },
+    "datetimeLast": {
+      "utc": "2026-03-12T20:00:00Z",
+      "local": "2026-03-12T20:00:00Z"
+    }
+  },
+  {
+    "id": 2395,
+    "name": "Thurrock",
+    "locality": "London",
+    "timezone": "Europe/London",
+    "country": {
+      "id": 79,
+      "code": "GB",
+      "name": "United Kingdom"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 169,
+      "name": "DEFRA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 4476,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 4478,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      },
+      {
+        "id": 4479,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      },
+      {
+        "id": 2572698,
+        "name": "pm25 µg/m³",
+        "parameter": {
+          "id": 2,
+          "name": "pm25",
+          "units": "µg/m³",
+          "displayName": "PM2.5"
+        }
+      },
+      {
+        "id": 4485,
+        "name": "so2 µg/m³",
+        "parameter": {
+          "id": 6,
+          "name": "so2",
+          "units": "µg/m³",
+          "displayName": "SO₂ mass"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 51.477070000000005,
+      "longitude": 0.317969
+    },
+    "licenses": [
+      {
+        "id": 34,
+        "name": "UK OGL \"Open Government License\"",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-01-30",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      0.317969,
+      51.477070000000005,
+      0.317969,
+      51.477070000000005
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-02-27T21:00:00Z",
+      "local": "2016-02-27T21:00:00Z"
+    },
+    "datetimeLast": {
+      "utc": "2026-03-12T20:00:00Z",
+      "local": "2026-03-12T20:00:00Z"
+    }
+  },
+  {
+    "id": 778870,
+    "name": "Somerset West",
+    "locality": "City of Cape Town",
+    "timezone": "Africa/Johannesburg",
+    "country": {
+      "id": 37,
+      "code": "ZA",
+      "name": "South Africa"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 225,
+      "name": "South Africa"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 4276207,
+        "name": "no ppm",
+        "parameter": {
+          "id": 35,
+          "name": "no",
+          "units": "ppm",
+          "displayName": "NO"
+        }
+      },
+      {
+        "id": 4243165,
+        "name": "no2 ppm",
+        "parameter": {
+          "id": 7,
+          "name": "no2",
+          "units": "ppm",
+          "displayName": "NO₂"
+        }
+      },
+      {
+        "id": 4276145,
+        "name": "nox ppm",
+        "parameter": {
+          "id": 19840,
+          "name": "nox",
+          "units": "ppm",
+          "displayName": "NOx"
+        }
+      },
+      {
+        "id": 5088392,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      },
+      {
+        "id": 5088393,
+        "name": "pm25 µg/m³",
+        "parameter": {
+          "id": 2,
+          "name": "pm25",
+          "units": "µg/m³",
+          "displayName": "PM2.5"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": -34.077355,
+      "longitude": 18.8318
+    },
+    "licenses": null,
+    "bounds": [
+      18.8318,
+      -34.077355,
+      18.8318,
+      -34.077355
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2023-03-29T09:00:00Z",
+      "local": "2023-03-29T11:00:00+02:00"
+    },
+    "datetimeLast": {
+      "utc": "2024-03-12T11:00:00Z",
+      "local": "2024-03-12T13:00:00+02:00"
+    }
+  },
+  {
+    "id": 225454,
+    "name": "Molteno",
+    "locality": "City of Cape Town",
+    "timezone": "Africa/Johannesburg",
+    "country": {
+      "id": 37,
+      "code": "ZA",
+      "name": "South Africa"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 225,
+      "name": "South Africa"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 5079599,
+        "name": "no ppm",
+        "parameter": {
+          "id": 35,
+          "name": "no",
+          "units": "ppm",
+          "displayName": "NO"
+        }
+      },
+      {
+        "id": 1303407,
+        "name": "no2 ppm",
+        "parameter": {
+          "id": 7,
+          "name": "no2",
+          "units": "ppm",
+          "displayName": "NO₂"
+        }
+      },
+      {
+        "id": 5079600,
+        "name": "nox ppm",
+        "parameter": {
+          "id": 19840,
+          "name": "nox",
+          "units": "ppm",
+          "displayName": "NOx"
+        }
+      },
+      {
+        "id": 1562268,
+        "name": "o3 ppm",
+        "parameter": {
+          "id": 10,
+          "name": "o3",
+          "units": "ppm",
+          "displayName": "O₃"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": -33.937861,
+      "longitude": 18.410778
+    },
+    "licenses": null,
+    "bounds": [
+      18.410778,
+      -33.937861,
+      18.410778,
+      -33.937861
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2021-04-29T13:00:00Z",
+      "local": "2021-04-29T15:00:00+02:00"
+    },
+    "datetimeLast": {
+      "utc": "2024-03-12T11:00:00Z",
+      "local": "2024-03-12T13:00:00+02:00"
+    }
+  },
+  {
+    "id": 225402,
+    "name": "Atlantis",
+    "locality": "City of Cape Town",
+    "timezone": "Africa/Johannesburg",
+    "country": {
+      "id": 37,
+      "code": "ZA",
+      "name": "South Africa"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 225,
+      "name": "South Africa"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 1303515,
+        "name": "o3 ppm",
+        "parameter": {
+          "id": 10,
+          "name": "o3",
+          "units": "ppm",
+          "displayName": "O₃"
+        }
+      },
+      {
+        "id": 1303611,
+        "name": "so2 ppm",
+        "parameter": {
+          "id": 9,
+          "name": "so2",
+          "units": "ppm",
+          "displayName": "SO₂"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": -33.562325,
+      "longitude": 18.480519
+    },
+    "licenses": null,
+    "bounds": [
+      18.480519,
+      -33.562325,
+      18.480519,
+      -33.562325
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2021-04-29T13:00:00Z",
+      "local": "2021-04-29T15:00:00+02:00"
+    },
+    "datetimeLast": {
+      "utc": "2024-03-12T10:00:00Z",
+      "local": "2024-03-12T12:00:00+02:00"
+    }
+  },
+  {
+    "id": 225409,
+    "name": "Bellville South-NAQI",
+    "locality": "City of Cape Town",
+    "timezone": "Africa/Johannesburg",
+    "country": {
+      "id": 37,
+      "code": "ZA",
+      "name": "South Africa"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 225,
+      "name": "South Africa"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 5080151,
+        "name": "no ppm",
+        "parameter": {
+          "id": 35,
+          "name": "no",
+          "units": "ppm",
+          "displayName": "NO"
+        }
+      },
+      {
+        "id": 5080150,
+        "name": "no2 ppm",
+        "parameter": {
+          "id": 7,
+          "name": "no2",
+          "units": "ppm",
+          "displayName": "NO₂"
+        }
+      },
+      {
+        "id": 5080152,
+        "name": "nox ppm",
+        "parameter": {
+          "id": 19840,
+          "name": "nox",
+          "units": "ppm",
+          "displayName": "NOx"
+        }
+      },
+      {
+        "id": 1303562,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      },
+      {
+        "id": 5079592,
+        "name": "pm25 µg/m³",
+        "parameter": {
+          "id": 2,
+          "name": "pm25",
+          "units": "µg/m³",
+          "displayName": "PM2.5"
+        }
+      },
+      {
+        "id": 1303617,
+        "name": "so2 ppm",
+        "parameter": {
+          "id": 9,
+          "name": "so2",
+          "units": "ppm",
+          "displayName": "SO₂"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": -33.9155,
+      "longitude": 18.643556
+    },
+    "licenses": null,
+    "bounds": [
+      18.643556,
+      -33.9155,
+      18.643556,
+      -33.9155
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2021-04-29T13:00:00Z",
+      "local": "2021-04-29T15:00:00+02:00"
+    },
+    "datetimeLast": {
+      "utc": "2024-03-10T22:00:00Z",
+      "local": "2024-03-11T00:00:00+02:00"
+    }
+  },
+  {
+    "id": 2928,
+    "name": "ZAGREB-3",
+    "locality": "Zagreb",
+    "timezone": "Europe/Zagreb",
+    "country": {
+      "id": 103,
+      "code": "HR",
+      "name": "Croatia"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 70,
+      "name": "EEA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 6221,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 6223,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      },
+      {
+        "id": 6219,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 45.76494722249051,
+      "longitude": 16.00646944486083
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      16.00646944486083,
+      45.76494722249051,
+      16.00646944486083,
+      45.76494722249051
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-11-17T22:00:00Z",
+      "local": "2016-11-17T23:00:00+01:00"
+    },
+    "datetimeLast": {
+      "utc": "2026-03-11T05:00:00Z",
+      "local": "2026-03-11T06:00:00+01:00"
+    }
+  },
+  {
+    "id": 2986,
+    "name": "ZAGREB-1",
+    "locality": "Zagreb",
+    "timezone": "Europe/Zagreb",
+    "country": {
+      "id": 103,
+      "code": "HR",
+      "name": "Croatia"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 70,
+      "name": "EEA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 7486,
+        "name": "co µg/m³",
+        "parameter": {
+          "id": 4,
+          "name": "co",
+          "units": "µg/m³",
+          "displayName": "CO mass"
+        }
+      },
+      {
+        "id": 6332,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 10734,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      },
+      {
+        "id": 6328,
+        "name": "so2 µg/m³",
+        "parameter": {
+          "id": 6,
+          "name": "so2",
+          "units": "µg/m³",
+          "displayName": "SO₂ mass"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 45.80033888900065,
+      "longitude": 15.97407222246698
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      15.97407222246698,
+      45.80033888900065,
+      15.97407222246698,
+      45.80033888900065
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-11-17T22:00:00Z",
+      "local": "2016-11-17T23:00:00+01:00"
+    },
+    "datetimeLast": {
+      "utc": "2026-03-11T05:00:00Z",
+      "local": "2026-03-11T06:00:00+01:00"
+    }
+  },
+  {
+    "id": 3017,
+    "name": "Berlin Karlshorst",
+    "locality": "Berlin",
+    "timezone": "Europe/Berlin",
+    "country": {
+      "id": 50,
+      "code": "DE",
+      "name": "Germany"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 70,
+      "name": "EEA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 4275225,
+        "name": "no µg/m³",
+        "parameter": {
+          "id": 19843,
+          "name": "no",
+          "units": "µg/m³",
+          "displayName": "NO mass"
+        }
+      },
+      {
+        "id": 6415,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 6416,
+        "name": "so2 µg/m³",
+        "parameter": {
+          "id": 6,
+          "name": "so2",
+          "units": "µg/m³",
+          "displayName": "SO₂ mass"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 52.48529599985933,
+      "longitude": 13.529504000309398
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      13.529504000309398,
+      52.48529599985933,
+      13.529504000309398,
+      52.48529599985933
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-11-21T11:00:00Z",
+      "local": "2016-11-21T12:00:00+01:00"
+    },
+    "datetimeLast": {
+      "utc": "2026-03-12T19:00:00Z",
+      "local": "2026-03-12T20:00:00+01:00"
+    }
+  },
+  {
+    "id": 4765,
+    "name": "Berlin Hardenbergplatz",
+    "locality": "Berlin",
+    "timezone": "Europe/Berlin",
+    "country": {
+      "id": 50,
+      "code": "DE",
+      "name": "Germany"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 70,
+      "name": "EEA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 4274675,
+        "name": "no µg/m³",
+        "parameter": {
+          "id": 19843,
+          "name": "no",
+          "units": "µg/m³",
+          "displayName": "NO mass"
+        }
+      },
+      {
+        "id": 11996,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 52.50659999994566,
+      "longitude": 13.332971999991248
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      13.332971999991248,
+      52.50659999994566,
+      13.332971999991248,
+      52.50659999994566
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-11-21T11:00:00Z",
+      "local": "2016-11-21T12:00:00+01:00"
+    },
+    "datetimeLast": {
+      "utc": "2024-12-12T12:00:00Z",
+      "local": "2024-12-12T13:00:00+01:00"
+    }
+  },
+  {
+    "id": 4582,
+    "name": "Berlin Grunewald (3.5 m)",
+    "locality": "Berlin",
+    "timezone": "Europe/Berlin",
+    "country": {
+      "id": 50,
+      "code": "DE",
+      "name": "Germany"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 70,
+      "name": "EEA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 4274850,
+        "name": "no µg/m³",
+        "parameter": {
+          "id": 19843,
+          "name": "no",
+          "units": "µg/m³",
+          "displayName": "NO mass"
+        }
+      },
+      {
+        "id": 11365,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 11364,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      },
+      {
+        "id": 11363,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      },
+      {
+        "id": 1300113,
+        "name": "pm25 µg/m³",
+        "parameter": {
+          "id": 2,
+          "name": "pm25",
+          "units": "µg/m³",
+          "displayName": "PM2.5"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 52.473191999901395,
+      "longitude": 13.225143999571348
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      13.225143999571348,
+      52.473191999901395,
+      13.225143999571348,
+      52.473191999901395
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-11-21T13:00:00Z",
+      "local": "2016-11-21T14:00:00+01:00"
+    },
+    "datetimeLast": {
+      "utc": "2026-03-12T19:00:00Z",
+      "local": "2026-03-12T20:00:00+01:00"
+    }
+  },
+  {
+    "id": 4763,
+    "name": "Berlin Marienfelde",
+    "locality": "Berlin",
+    "timezone": "Europe/Berlin",
+    "country": {
+      "id": 50,
+      "code": "DE",
+      "name": "Germany"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 70,
+      "name": "EEA"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 4274455,
+        "name": "no µg/m³",
+        "parameter": {
+          "id": 19843,
+          "name": "no",
+          "units": "µg/m³",
+          "displayName": "NO mass"
+        }
+      },
+      {
+        "id": 11993,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 11992,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 52.39840599983201,
+      "longitude": 13.368102999712246
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      13.368102999712246,
+      52.39840599983201,
+      13.368102999712246,
+      52.39840599983201
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-11-21T13:00:00Z",
+      "local": "2016-11-21T14:00:00+01:00"
+    },
+    "datetimeLast": {
+      "utc": "2026-03-12T19:00:00Z",
+      "local": "2026-03-12T20:00:00+01:00"
+    }
+  },
+  {
+    "id": 4333,
+    "name": "ES1565A",
+    "locality": "Madrid",
+    "timezone": "Europe/Madrid",
+    "country": {
+      "id": 67,
+      "code": "ES",
+      "name": "Spain"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 196,
+      "name": "EEA Spain"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 5079150,
+        "name": "no µg/m³",
+        "parameter": {
+          "id": 19843,
+          "name": "no",
+          "units": "µg/m³",
+          "displayName": "NO mass"
+        }
+      },
+      {
+        "id": 5078413,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 5078399,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      },
+      {
+        "id": 5078305,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 40.2811099994702,
+      "longitude": -3.80167
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      -3.80167,
+      40.2811099994702,
+      -3.80167,
+      40.2811099994702
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2023-05-06T01:00:00Z",
+      "local": "2023-05-06T03:00:00+02:00"
+    },
+    "datetimeLast": {
+      "utc": "2024-01-29T20:00:00Z",
+      "local": "2024-01-29T21:00:00+01:00"
+    }
+  },
+  {
+    "id": 4247,
+    "name": "ES1611A",
+    "locality": "Madrid",
+    "timezone": "Europe/Madrid",
+    "country": {
+      "id": 67,
+      "code": "ES",
+      "name": "Spain"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 196,
+      "name": "EEA Spain"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 4274959,
+        "name": "no µg/m³",
+        "parameter": {
+          "id": 19843,
+          "name": "no",
+          "units": "µg/m³",
+          "displayName": "NO mass"
+        }
+      },
+      {
+        "id": 10270,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 10271,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      },
+      {
+        "id": 10272,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 40.033277777471,
+      "longitude": -3.591644444
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      -3.591644444,
+      40.033277777471,
+      -3.591644444,
+      40.033277777471
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-11-18T02:00:00Z",
+      "local": "2016-11-18T03:00:00+01:00"
+    },
+    "datetimeLast": {
+      "utc": "2024-01-29T20:00:00Z",
+      "local": "2024-01-29T21:00:00+01:00"
+    }
+  },
+  {
+    "id": 3353,
+    "name": "ES1568A",
+    "locality": "Madrid",
+    "timezone": "Europe/Madrid",
+    "country": {
+      "id": 67,
+      "code": "ES",
+      "name": "Spain"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 196,
+      "name": "EEA Spain"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 7553,
+        "name": "co µg/m³",
+        "parameter": {
+          "id": 4,
+          "name": "co",
+          "units": "µg/m³",
+          "displayName": "CO mass"
+        }
+      },
+      {
+        "id": 4275489,
+        "name": "no µg/m³",
+        "parameter": {
+          "id": 19843,
+          "name": "no",
+          "units": "µg/m³",
+          "displayName": "NO mass"
+        }
+      },
+      {
+        "id": 7325,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 7326,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      },
+      {
+        "id": 7327,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      },
+      {
+        "id": 7328,
+        "name": "so2 µg/m³",
+        "parameter": {
+          "id": 6,
+          "name": "so2",
+          "units": "µg/m³",
+          "displayName": "SO₂ mass"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 40.3241699994701,
+      "longitude": -3.87639
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      -3.87639,
+      40.3241699994701,
+      -3.87639,
+      40.3241699994701
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-11-18T02:00:00Z",
+      "local": "2016-11-18T03:00:00+01:00"
+    },
+    "datetimeLast": {
+      "utc": "2024-01-29T20:00:00Z",
+      "local": "2024-01-29T21:00:00+01:00"
+    }
+  },
+  {
+    "id": 3288,
+    "name": "ES1806A",
+    "locality": "Madrid",
+    "timezone": "Europe/Madrid",
+    "country": {
+      "id": 67,
+      "code": "ES",
+      "name": "Spain"
+    },
+    "owner": {
+      "id": 4,
+      "name": "Unknown Governmental Organization"
+    },
+    "provider": {
+      "id": 196,
+      "name": "EEA Spain"
+    },
+    "isMobile": false,
+    "isMonitor": true,
+    "instruments": [
+      {
+        "id": 2,
+        "name": "Government Monitor"
+      }
+    ],
+    "sensors": [
+      {
+        "id": 7574,
+        "name": "co µg/m³",
+        "parameter": {
+          "id": 4,
+          "name": "co",
+          "units": "µg/m³",
+          "displayName": "CO mass"
+        }
+      },
+      {
+        "id": 4275324,
+        "name": "no µg/m³",
+        "parameter": {
+          "id": 19843,
+          "name": "no",
+          "units": "µg/m³",
+          "displayName": "NO mass"
+        }
+      },
+      {
+        "id": 7167,
+        "name": "no2 µg/m³",
+        "parameter": {
+          "id": 5,
+          "name": "no2",
+          "units": "µg/m³",
+          "displayName": "NO₂ mass"
+        }
+      },
+      {
+        "id": 7166,
+        "name": "o3 µg/m³",
+        "parameter": {
+          "id": 3,
+          "name": "o3",
+          "units": "µg/m³",
+          "displayName": "O₃ mass"
+        }
+      },
+      {
+        "id": 7165,
+        "name": "pm10 µg/m³",
+        "parameter": {
+          "id": 1,
+          "name": "pm10",
+          "units": "µg/m³",
+          "displayName": "PM10"
+        }
+      },
+      {
+        "id": 7163,
+        "name": "so2 µg/m³",
+        "parameter": {
+          "id": 6,
+          "name": "so2",
+          "units": "µg/m³",
+          "displayName": "SO₂ mass"
+        }
+      }
+    ],
+    "coordinates": {
+      "latitude": 40.2869399994701,
+      "longitude": -3.22222
+    },
+    "licenses": [
+      {
+        "id": 10,
+        "name": "ODC-BY",
+        "attribution": {
+          "name": "Unknown Governmental Organization",
+          "url": null
+        },
+        "dateFrom": "2016-11-17",
+        "dateTo": null
+      }
+    ],
+    "bounds": [
+      -3.22222,
+      40.2869399994701,
+      -3.22222,
+      40.2869399994701
+    ],
+    "distance": null,
+    "datetimeFirst": {
+      "utc": "2016-11-18T02:00:00Z",
+      "local": "2016-11-18T03:00:00+01:00"
+    },
+    "datetimeLast": {
+      "utc": "2024-01-29T20:00:00Z",
+      "local": "2024-01-29T21:00:00+01:00"
+    }
+  }
+]

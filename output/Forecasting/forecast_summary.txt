@@ -1,0 +1,6 @@
+Air quality forecast for London tomorrow: Poor.
+PM2.5 levels are expected to decrease slightly. PM2.5 is expected to be above the guideline limit.
+PM10 levels are expected to remain about the same. PM10 is expected to stay within guidelines.
+NO₂ levels are expected to increase noticeably. NO₂ is expected to be above the guideline limit.
+O₃ levels are expected to increase noticeably. O₃ is expected to stay within guidelines.
+Caution: PM2.5 levels may be unhealthy. Sensitive groups should consider limiting outdoor activity.

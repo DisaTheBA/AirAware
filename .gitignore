@@ -1,0 +1,13 @@
+myenv311
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+.env
+.auth_tokens.json
+frontend-UI/.auth_tokens.json
+venv

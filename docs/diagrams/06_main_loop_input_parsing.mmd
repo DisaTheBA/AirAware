@@ -1,0 +1,14 @@
+flowchart TB
+    line["user input (line)"]
+    line --> parse[_parse_input]
+    parse --> invalid_check{"invalid_path?"}
+    invalid_check -->|yes| err["Print error, continue"]
+    invalid_check -->|no| build[Build initial_state]
+    build --> invoke[Invoke graph]
+    invoke --> print[Print response]
+    print --> interrupt{"awaiting_interrupt?"}
+    interrupt -->|yes| store["Store state for next turn"]
+    interrupt -->|no| clear[Clear state]
+    err --> line
+    store --> line
+    clear --> line

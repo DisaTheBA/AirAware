@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph Fresh[Fresh path]
+        C1[identify_plant]
+        C2{confidence}
+        C3[load_plant_knowledge]
+        C4[lookup_user_allergy]
+        C5{Match in records?}
+        C1 --> C2
+        C2 -->|low| build_low[build_plant_result]
+        C2 -->|medium/high| C3
+        C3 --> C4
+        C4 --> C5
+        C5 -->|yes| build_known[build_plant_result]
+        C5 -->|no| ask_hist[ask_allergy_history_interrupt]
+    end
+
+    subgraph Resume1[Resume: allergy_history]
+        H1[classify_history_reply]
+        H1 --> D1{decision}
+        D1 -->|confirmed_no| build1[build_plant_result]
+        D1 -->|confirmed_yes_with_symptoms| save1[save_allergy]
+        D1 -->|confirmed_yes_no_symptoms| ask_sym[ask_symptoms_interrupt]
+        D1 -->|symptom_narrative| ask_sym
+        D1 -->|uncertain| build2[build_plant_result]
+        save1 --> build3[build_plant_result]
+    end
+
+    subgraph Resume2[Resume: ask_symptoms from_image]
+        S1[classify_symptom_reply]
+        S1 --> D2{decision}
+        D2 -->|symptom_list| save2[save_allergy]
+        D2 -->|unknown_but_allergic| save3[save_allergy]
+        D2 -->|unclear| build4[build_plant_result]
+        save2 --> build5[build_plant_result]
+        save3 --> build6[build_plant_result]
+    end
+
+    ask_hist -.->|interrupt| Resume1
+    ask_sym -.->|interrupt| Resume2

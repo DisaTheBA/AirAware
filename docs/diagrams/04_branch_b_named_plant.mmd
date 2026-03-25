@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph Fresh[Fresh path]
+        B1[extract_named_plant]
+        B2[_is_known_plant?]
+        B3[load_plant_knowledge]
+        B4[lookup_user_allergy]
+        B5{Match in records?}
+        B1 --> B2
+        B2 -->|not a plant| unknown[build_plant_result: unknown_plant]
+        B2 -->|is plant| B3
+        B3 --> B4
+        B4 --> B5
+        B5 -->|yes| known[build_plant_result]
+        B5 -->|no| ask1[ask_named_plant_symptom_check_interrupt]
+    end
+
+    subgraph Resume1[Resume: named_plant_symptom_check]
+        R1[classify_named_plant_symptom_check_reply]
+        R1 --> D1{decision}
+        D1 -->|no| build1[build_plant_result]
+        D1 -->|uncertain| build2[build_plant_result]
+        D1 -->|yes_no_symptoms| ask2[ask_symptoms_interrupt]
+        D1 -->|yes_with_symptoms| save1[save_allergy]
+        D1 -->|new_question| reextract[extract plant, re-run]
+        save1 --> build3[build_plant_result]
+    end
+
+    subgraph Resume2[Resume: ask_symptoms]
+        R2[classify_symptom_reply]
+        R2 --> D2{decision}
+        D2 -->|symptom_list| save2[save_allergy]
+        D2 -->|unknown_but_allergic| save3[save_allergy]
+        D2 -->|unclear| build4[build_plant_result]
+        save2 --> build5[build_plant_result]
+        save3 --> build6[build_plant_result]
+    end
+
+    ask1 -.->|interrupt| Resume1
+    ask2 -.->|interrupt| Resume2

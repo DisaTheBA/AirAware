@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph Classify
+        msg[user_message]
+        img[has_image]
+        msg --> classify{_classify_plant_request}
+        img --> classify
+    end
+
+    classify --> |A| list_user_allergies[list_user_allergies]
+    classify --> |B| check_named[check_named_plant_allergy]
+    classify --> |C| identify_image[identify_plant_from_image]
+    classify --> |D| identify_check[identify_and_check_allergy_from_image]
+
+    style list_user_allergies fill:#37474f,color:#fff
+    style check_named fill:#37474f,color:#fff
+    style identify_image fill:#37474f,color:#fff
+    style identify_check fill:#37474f,color:#fff

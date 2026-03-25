@@ -1,0 +1,8 @@
+Air quality forecast for Madrid tomorrow: Poor.
+CO levels are expected to increase slightly. CO is expected to be above the guideline limit.
+NO₂ levels are expected to remain about the same. NO₂ is expected to stay within guidelines.
+O₃ levels are expected to increase slightly. O₃ is expected to stay within guidelines.
+PM10 levels are expected to decrease noticeably. PM10 is expected to stay within guidelines.
+PM2.5 levels are expected to increase slightly. PM2.5 is expected to stay within guidelines.
+SO₂ levels are expected to increase noticeably. SO₂ is expected to stay within guidelines.
+Caution: CO levels may be unhealthy. Sensitive groups should consider limiting outdoor activity.

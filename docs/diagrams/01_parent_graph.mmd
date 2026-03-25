@@ -1,0 +1,20 @@
+flowchart TB
+    START([Start]) --> ingest[ingest_turn]
+    ingest --> router[router]
+    router --> dispatch{dispatch_selected}
+    dispatch --> |agents selected| plant[plant_allergy_agent]
+    dispatch --> |agents selected| poll[pollutant_agent]
+    dispatch --> |agents selected| forecast[forecast_agent]
+    dispatch --> |no agents| finalize[finalize_parent_result]
+    plant --> join[join]
+    poll --> join
+    forecast --> join
+    join --> finalize
+    finalize --> END([End])
+
+    style START fill:#2e7d32,color:#fff
+    style END fill:#2e7d32,color:#fff
+    style router fill:#37474f,color:#fff
+    style dispatch fill:#1565c0,color:#fff
+    style plant fill:#37474f,color:#fff
+    style join fill:#455a64,color:#fff
