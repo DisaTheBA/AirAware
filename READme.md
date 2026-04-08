@@ -70,7 +70,15 @@ The platform enables users to:
 ---
 
 ## System Architecture
-
+OpenAQ API 
+→ Azure Functions (Data Ingestion) 
+→ Azure Blob Storage (Raw Data) 
+→ Data Processing (Python: Cleaning, Validation, Transformation) 
+→ Analytics Layer (Structured Data) 
+→ Forecast Model 
+→ FastAPI (Backend API) 
+→ Streamlit Dashboard (Visualization) 
+→ Azure OpenAI (AI Explanations)
 
 ---
 
